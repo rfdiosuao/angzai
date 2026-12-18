@@ -226,8 +226,8 @@ a:hover{color:inherit}
 .say-wrap.is-left .pip-say{border-radius:999px 999px 4px 999px;transform-origin:100% 100%}
 .foot-clock{display:inline-flex;align-items:center;gap:.5rem}
 .burger-slot{display:block;flex:none;width:2.75rem;height:2.75rem}
-.burger{position:fixed;top:clamp(1rem,2.2vw,1.6rem);right:var(--gutter);z-index:47;display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;background:var(--ink);color:var(--on-ink);box-shadow:0 10px 22px -14px var(--shadow);will-change:transform;transition:opacity .45s var(--ease-expo),box-shadow .35s var(--ease-expo)}
-.burger.is-open{box-shadow:none}
+.burger{position:fixed;top:clamp(1rem,2.2vw,1.6rem);right:var(--gutter);z-index:47;display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;background:transparent;color:var(--on-ink);will-change:transform;transition:opacity .45s var(--ease-expo)}
+.burger::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 10px 22px -14px var(--shadow);opacity:var(--shade,1);pointer-events:none}
 .site .burger:focus-visible{outline:none}
 .burger:focus-visible .bar{background:var(--accent)}
 .bars{position:relative;display:block;width:16px;height:12px;pointer-events:none}
@@ -244,9 +244,14 @@ a:hover{color:inherit}
 .is-staged .burger,.is-staged .flow-wrap{opacity:0;pointer-events:none}
 .flow-goo{position:absolute;left:-160px;top:0;width:244px;height:640px;filter:url(#goo2);pointer-events:none}
 .flow-goo>span{position:absolute;display:block;border-radius:999px;background:var(--ink);will-change:transform}
-.fg-cap{left:162px;top:2px;width:40px;height:40px}
+.fg-cap{left:160.25px;top:.25px;width:43.5px;height:43.5px}
+.fg-top{left:161.125px;top:1.125px;width:41.75px;height:41.75px;transform:scale(.8)}
+.fg-foot{left:161.125px;top:0;width:41.75px;height:41.75px;transform:scale(0)}
+.flow-goo>.fg-top,.flow-goo>.fg-foot{border-radius:10px}
+.flow-goo>.fg-col{border-radius:0}
+.flow-goo>.fg-tip{border-radius:10px}
 .fg-bud{left:174px;top:30px;width:16px;height:16px;transform:scale(0)}
-.fg-col{left:161.5px;top:22px;width:41px;height:400px;transform-origin:50% 0;transform:scaleY(0)}
+.fg-col{left:161.125px;top:22px;width:41.75px;height:400px;transform-origin:50% 0;transform:scaleY(0)}
 .fg-head{left:156px;top:0;width:52px;height:52px;transform:scale(0)}
 .fg-drop{left:173px;top:0;width:18px;height:18px;opacity:0}
 .fg-drop.d2{left:175px;width:14px;height:14px}
@@ -417,7 +422,7 @@ a:hover{color:inherit}
 
 <button class="{{burgerClass}}" ref="{{setBurger}}" data-phys="burger" data-cursor="menu" type="button" aria-label="{{burgerLabel}}" aria-expanded="{{burgerExp}}" aria-controls="flow" onClick="{{toggleRail}}" onFocus="{{bFocus}}" onBlur="{{bBlur}}"><span class="bars" aria-hidden="true"><span class="bar b1"></span><span class="bar b2"></span><span class="bar b3"></span></span></button>
 <div class="flow-wrap">
-<div class="flow-goo" ref="{{setFlowGoo}}" aria-hidden="true"><span class="fg-col" ref="{{setFlowCol}}"></span><span class="fg-head" ref="{{setFlowHead}}"></span><span class="fg-cap" ref="{{setFlowCap}}"></span><span class="fg-bud" ref="{{setFlowBud}}"></span><span class="fg-drop" data-drop=""></span><span class="fg-drop d2" data-drop=""></span><span class="fg-tip" data-tip="0"></span><span class="fg-tip" data-tip="1"></span><span class="fg-tip" data-tip="2"></span><span class="fg-tip" data-tip="3"></span><span class="fg-tip" data-tip="4"></span><span class="fg-tip" data-tip="5"></span><span class="fg-tip" data-tip="6"></span></div>
+<div class="flow-goo" ref="{{setFlowGoo}}" aria-hidden="true"><span class="fg-col" ref="{{setFlowCol}}"></span><span class="fg-head" ref="{{setFlowHead}}"></span><span class="fg-cap" ref="{{setFlowCap}}"></span><span class="fg-top" ref="{{setFlowTop}}"></span><span class="fg-foot" ref="{{setFlowFoot}}"></span><span class="fg-bud" ref="{{setFlowBud}}"></span><span class="fg-drop" data-drop=""></span><span class="fg-drop d2" data-drop=""></span><span class="fg-tip" data-tip="0"></span><span class="fg-tip" data-tip="1"></span><span class="fg-tip" data-tip="2"></span><span class="fg-tip" data-tip="3"></span><span class="fg-tip" data-tip="4"></span><span class="fg-tip" data-tip="5"></span><span class="fg-tip" data-tip="6"></span></div>
 <nav class="{{flowClass}}" id="flow" ref="{{setFlow}}" aria-label="{{L.links}}">
 <button class="rail-it" data-it="0" type="button" aria-label="{{ra.help}}" onClick="{{r0}}" tabIndex="{{railTab}}" onFocus="{{rFocus}}" onBlur="{{rBlur}}"><span class="rail-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.7"></circle><path d="M9.6 9.4a2.5 2.5 0 1 1 3.5 2.3c-.75.33-1.1.85-1.1 1.6v.4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"></path><circle cx="12" cy="16.9" r="1.05" fill="currentColor"></circle></svg></span><span class="rail-lab" aria-hidden="true"><span class="en">Help</span><span class="zh">帮助</span></span></button>
 <a class="rail-it" data-it="1" href="{{sponsorUrl}}" target="_blank" rel="noopener noreferrer" aria-label="{{ra.sponsor}}" onClick="{{r1}}" tabIndex="{{railTab}}" onFocus="{{rFocus}}" onBlur="{{rBlur}}"><span class="rail-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19.6s-7.6-4.5-7.6-10.1A4.15 4.15 0 0 1 12 7.2a4.15 4.15 0 0 1 7.6 2.3c0 5.6-7.6 10.1-7.6 10.1z" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"></path></svg></span><span class="rail-lab" aria-hidden="true"><span class="en">Sponsor</span><span class="zh">赞助</span></span></a>
@@ -727,7 +732,7 @@ class Component extends DCLogic {
     this.H = { y: 0, h: 46, v: 0, ty: 0, th: 46, show: false, key: '' };
     this.S = S;
     const keep = (k) => (el) => { this[k] = el; };
-    this.REFS = ['Root', 'Grid', 'Stage', 'Hero', 'PipHome', 'PipFloat', 'PipShadow', 'Pip', 'OrbBack', 'OrbFront', 'Say', 'Eyes', 'EyeL', 'EyeR', 'HeroCopy', 'DialUnit', 'Dial', 'Knob', 'PrTitle', 'PrText', 'Rail', 'Cap', 'Fader', 'ExRole', 'ExNote', 'BigKey', 'Prev', 'PillNav', 'GooA', 'GooB', 'CurLabel', 'Drawer', 'Scroll', 'Input', 'List', 'Hl', 'Wash', 'Clip', 'Ang', 'TapStar', 'TapRing', 'Face', 'Main', 'SayWrap', 'LangKnob', 'Burger', 'Flow', 'FlowGoo', 'FlowCol', 'FlowHead', 'FlowCap', 'FlowBud'];
+    this.REFS = ['Root', 'Grid', 'Stage', 'Hero', 'PipHome', 'PipFloat', 'PipShadow', 'Pip', 'OrbBack', 'OrbFront', 'Say', 'Eyes', 'EyeL', 'EyeR', 'HeroCopy', 'DialUnit', 'Dial', 'Knob', 'PrTitle', 'PrText', 'Rail', 'Cap', 'Fader', 'ExRole', 'ExNote', 'BigKey', 'Prev', 'PillNav', 'GooA', 'GooB', 'CurLabel', 'Drawer', 'Scroll', 'Input', 'List', 'Hl', 'Wash', 'Clip', 'Ang', 'TapStar', 'TapRing', 'Face', 'Main', 'SayWrap', 'LangKnob', 'Burger', 'Flow', 'FlowGoo', 'FlowCol', 'FlowHead', 'FlowCap', 'FlowBud', 'FlowTop', 'FlowFoot'];
     this.REFS.forEach((n) => { this['set' + n] = keep(n.charAt(0).toLowerCase() + n.slice(1) + 'El'); });
     const rad = Math.PI / 180;
     this.RINGS = [{ cx: 0, cy: -6, rx: 165, ry: 30, c: Math.cos(-32 * rad), s: Math.sin(-32 * rad), front: false }, { cx: 0, cy: 30, rx: 128, ry: 34, c: Math.cos(7 * rad), s: Math.sin(7 * rad), front: true }];
@@ -738,7 +743,7 @@ class Component extends DCLogic {
     this.tr = S(0, 0.05, 0.84);
     this.look = { x: S(0, 0.1, 0.78), y: S(0, 0.1, 0.78) }; this.lookX = 0; this.lookY = 0;
     this.yawT0 = 0; this.msgC = 0; this.tap = null;
-    this.rl = { Lp: 0, v: 0, go: 0, bKb: false, landed: false, pouring: false, sq: S(0, 0.12, 0.7), bud: S(0, 0.16, 0.68), items: [], drops: [], ys: [], tw: [], els: [], icos: [], labs: [], tips: [], n: 0, full: 300, colH: 340, navX: 0, navY: 0, focusI: null, ready: false, gooKey: '', capKey: '' };
+    this.rl = { Lp: 0, v: 0, go: 0, bKb: false, landed: false, pouring: false, sq: S(0, 0.12, 0.7), bud: S(0, 0.16, 0.68), mb: S(0, 0.24, 0.6), mh: S(0, 0.24, 0.55), items: [], drops: [], ys: [], tw: [], els: [], icos: [], labs: [], tips: [], n: 0, full: 300, colH: 340, navX: 0, navY: 0, focusI: null, ready: false, gooKey: '', capKey: '' };
     this.dive = null; this.lastAct = 0;
     this.RAIL = [{ id: 'help' }, { id: 'sponsor', prop: 'sponsorUrl', def: 'https://github.com/sponsors' }, { id: 'site', prop: 'siteUrl', def: 'https://example.com' }, { id: 'github', prop: 'githubUrl', def: 'https://github.com' }, { id: 'bili', prop: 'bilibiliUrl', def: 'https://www.bilibili.com' }, { id: 'x', prop: 'xUrl', def: 'https://x.com' }, { id: 'wechat' }];
     this.RAIL.forEach((it, i) => { this['r' + i] = (e) => this.railItem(i, e); });
@@ -1735,18 +1740,38 @@ class Component extends DCLogic {
     const L = Math.max(0, R.Lp), vL = R.v;
     this.st(R.sq, dt);
     R.bud.t = (bHot || R.bKb) && !s.rail && !red && !poster ? 1 : 0; this.st(R.bud, dt);
+    // Round at rest, square once poured: the button squares off while the ink leaves it (mb follows the pour length),
+    // the falling front stays a round drop and squares off only after it lands (mh). Same solver as everything else.
+    R.mb.t = Math.min(1, L / 56); R.mh.t = open && R.landed ? 1 : 0;
+    if (red || poster) { R.mb.p = R.mb.t; R.mb.v = 0; R.mh.p = R.mh.t; R.mh.v = 0; } else { this.st(R.mb, dt); this.st(R.mh, dt); }
+    const mb = R.mb.p, kb = Math.max(0, Math.min(1, mb)), bow = Math.sin(Math.PI * kb), kh = Math.max(0, Math.min(1, R.mh.p));
     if (this.flowCapEl && burgerB) {
-      const ck = burgerB.lx.toFixed(1) + ',' + burgerB.ly.toFixed(1) + ',' + burgerB.sx.p.toFixed(3) + ',' + burgerB.sy.p.toFixed(3);
-      if (ck !== R.capKey) { R.capKey = ck; this.flowCapEl.style.transform = 'translate3d(' + burgerB.lx.toFixed(2) + 'px,' + burgerB.ly.toFixed(2) + 'px,0) scale(' + burgerB.sx.p.toFixed(4) + ',' + burgerB.sy.p.toFixed(4) + ')'; }
+      const bx = burgerB.lx, by = burgerB.ly, bsx = burgerB.sx.p, bsy = burgerB.sy.p;
+      const ck = bx.toFixed(1) + ',' + by.toFixed(1) + ',' + bsx.toFixed(3) + ',' + bsy.toFixed(3) + ',' + mb.toFixed(3);
+      if (ck !== R.capKey) {
+        R.capKey = ck;
+        // The round cap tucks inside as the square grows out of it; the square sags on the way (gravity), then settles flush.
+        const cs = 1 - 0.06 * kb, ts = 0.8 + 0.2 * mb;
+        this.flowCapEl.style.transform = 'translate3d(' + bx.toFixed(2) + 'px,' + by.toFixed(2) + 'px,0) scale(' + (bsx * cs).toFixed(4) + ',' + (bsy * cs).toFixed(4) + ')';
+        if (this.flowTopEl) this.flowTopEl.style.transform = 'translate3d(' + bx.toFixed(2) + 'px,' + (by + 4 * bow).toFixed(2) + 'px,0) scale(' + (bsx * ts * (1 - 0.03 * bow)).toFixed(4) + ',' + (bsy * ts * (1 + 0.05 * bow)).toFixed(4) + ')';
+        if (this.burgerEl) this.burgerEl.style.setProperty('--shade', Math.max(0, Math.min(1, 1 - mb * 2.5)).toFixed(3));
+      }
     }
     const hv = Math.min(1, L / 40);
     const stv = red ? 0 : Math.min(0.42, Math.abs(vL) * 0.016);
-    const hsx = Math.max(0, (1 - stv * 0.45) * (1 + R.sq.p) * hv * 0.9), hsy = Math.max(0, (1 + stv) * (1 - R.sq.p * 0.7) * hv * 0.9);
-    const gk = L.toFixed(1) + ',' + hsx.toFixed(3) + ',' + hsy.toFixed(3) + ',' + R.bud.p.toFixed(3);
+    const hb = hv * (0.9 - 0.16 * kh);
+    const hsx = Math.max(0, (1 - stv * 0.45) * (1 + R.sq.p) * hb), hsy = Math.max(0, (1 + stv) * (1 - R.sq.p * 0.7) * hb);
+    const gk = L.toFixed(1) + ',' + hsx.toFixed(3) + ',' + hsy.toFixed(3) + ',' + R.bud.p.toFixed(3) + ',' + R.mh.p.toFixed(3);
     if (gk !== R.gooKey) {
       R.gooKey = gk;
-      if (this.flowColEl) this.flowColEl.style.transform = 'scaleY(' + (L / (R.colH || 340)).toFixed(4) + ')';
+      // The column ends where the foot is centred, so the bar's bottom corners belong to the foot.
+      if (this.flowColEl) this.flowColEl.style.transform = 'scaleY(' + (Math.max(0, L - 20.875) / (R.colH || 340)).toFixed(4) + ')';
       if (this.flowHeadEl) this.flowHeadEl.style.transform = 'translate3d(0,' + (L - 30).toFixed(2) + 'px,0) scale(' + hsx.toFixed(4) + ',' + hsy.toFixed(4) + ')';
+      if (this.flowFootEl) {
+        const fm = Math.min(1, kh * 2) * (0.5 + 0.5 * R.mh.p) * hv;
+        const fy = L - 4 + 5.125 * kh - 20.875;
+        this.flowFootEl.style.transform = 'translate3d(0,' + fy.toFixed(2) + 'px,0) scale(' + (fm * (1 + R.sq.p)).toFixed(4) + ',' + (fm * (1 - R.sq.p * 0.7)).toFixed(4) + ')';
+      }
       if (this.flowBudEl) this.flowBudEl.style.transform = 'translate3d(0,' + (R.bud.p * 11).toFixed(2) + 'px,0) scale(' + Math.max(0, R.bud.p).toFixed(4) + ')';
     }
     for (let j = R.drops.length - 1; j >= 0; j--) {
